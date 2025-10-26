@@ -1,0 +1,18 @@
+#cloud-config
+hostname: ${hostname}
+users:
+  - name: username
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+    groups: users, admin
+    ssh_authorized_keys:
+
+chpasswd:
+  expire: false
+  users:
+    - { name: username, password: password1, type: text }
+ssh_pwauth: false
+runcmd:
+  - zypper addrepo https://download.opensuse.org/repositories/Virtualization/openSUSE_Tumbleweed/Virtualization.repo
+  - zypper refresh
+  - transactional-update pkg install nfs-client open-iscsi cryptsetup device-mapper qemu-guest-agent
+  - reboot

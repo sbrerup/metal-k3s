@@ -1,16 +1,16 @@
 #cloud-config
 hostname: testing
 users:
-  - name: sbrerup
+  - name: username
     sudo: "ALL=(ALL) NOPASSWD:ALL"
     groups: users, admin
-    ssh_authorized_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICyox1vRDvZTrI+5mIgab0s3/hAyQfsIZox/rTI5GK4f sbrerup@beamray.org
+    # ssh_authorized_keys:
+    # - add keys here
 
 chpasswd:
   expire: false
   users:
-    - {name: sbrerup, password: password1, type: text}
+    - { name: username, password: password, type: text }
 ssh_pwauth: false
 
 package_reboot_if_required: true

@@ -1,0 +1,3 @@
+proxmox_endpoint = "https://proxmox:8006/"
+node_name        = "proxmox"
+api_token        = "token"
